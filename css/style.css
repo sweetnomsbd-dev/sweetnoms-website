@@ -177,7 +177,11 @@ section { padding: 40px 0; }
 .site-footer .muted { color: #c9ab9b; }
 .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
 .foot h4 { margin: 0 0 8px; font-family: var(--font-head); color: #fff; }
-.foot .links a { margin-right: 10px; }
+.foot .links { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: transform .15s, color .15s; }
+.social svg { flex: none; }
+.social:hover { color: #fff; transform: translateX(3px); }
+.social:hover span { text-decoration: underline; }
 .fine { font-size: 13px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
 @media (max-width: 700px) { .foot { grid-template-columns: 1fr; } }
 

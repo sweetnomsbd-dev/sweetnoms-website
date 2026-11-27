@@ -50,9 +50,15 @@
 
   function footer() {
     const s = cfg.shop;
-    const wa = s.whatsapp ? `<a href="https://wa.me/${util.esc(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
-    const ig = s.instagram ? `<a href="${util.esc(s.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "";
-    const fb = s.facebook ? `<a href="${util.esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a>` : "";
+    const ICON = {
+      ig: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      wa: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`,
+      fb: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg>`
+    };
+    const link = (href, icon, label) => `<a class="social" href="${util.esc(href)}" target="_blank" rel="noopener">${icon}<span>${label}</span></a>`;
+    const ig = s.instagram ? link(s.instagram, ICON.ig, "Instagram") : "";
+    const fb = s.facebook ? link(s.facebook, ICON.fb, "Facebook") : "";
+    const wa = s.whatsapp ? link(`https://wa.me/${s.whatsapp}`, ICON.wa, "WhatsApp") : "";
     return `
     <footer class="site-footer">
       <div class="wrap foot">
