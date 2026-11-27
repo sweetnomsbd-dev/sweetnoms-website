@@ -125,7 +125,7 @@
 
   function showDone(res, p) {
     const s = cfg.shop;
-    const waText = encodeURIComponent(`Hi SweetNoms! I just placed order ${res.code}.`);
+    const waText = encodeURIComponent(`Hi Sweetnoms! I just placed order ${res.code}.`);
     $("checkout").hidden = true;
     $("done").hidden = false;
     $("done").innerHTML = `
