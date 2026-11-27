@@ -81,9 +81,11 @@
             { duration: 420, delay: Math.min(n++, 8) * 55, easing: EASE, fill: "backwards" });
         }
       });
-      const target = grid.scrollHeight;
-      grid.animate([{ minHeight: grid.style.minHeight }, { minHeight: target + "px" }], { duration: 300, easing: EASE })
-        .finished.then(() => { if (run === gridRun) grid.style.minHeight = ""; }).catch(() => {});
+      // smoothly grow or shrink the section to the new content height
+      const from = grid.style.minHeight;
+      grid.style.minHeight = "";
+      const to = grid.offsetHeight + "px";
+      grid.animate([{ height: from }, { height: to }], { duration: 320, easing: EASE });
     });
   }
 
