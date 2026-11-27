@@ -74,7 +74,7 @@ textarea { resize: vertical; min-height: 80px; }
 .hero-art .a { top: 6%; right: 12%; } .hero-art .b { bottom: 10%; left: 6%; } .hero-art .c { bottom: 4%; right: 18%; }
 .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .pill { font-size: 13px; background: #fff; border: 1px solid var(--line); padding: .35em .8em; border-radius: 999px; color: var(--cocoa-2); }
-@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 280px; margin: 0 auto; order: -1; } .hero { padding-top: 28px; } }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { width: min(260px, 70vw); margin: 0 auto; order: -1; } .hero { padding-top: 28px; } }
 
 /* sections */
 section { padding: 40px 0; }
@@ -96,6 +96,21 @@ section { padding: 40px 0; }
 .tag { position: absolute; top: 12px; left: 12px; background: var(--pistachio); color: #fff; font-size: 12px; font-weight: 700; padding: .25em .7em; border-radius: 999px; }
 .card-media { position: relative; }
 .empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+
+/* favourites carousel */
+.carousel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px) / 4); gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 4px 18px; margin: -4px -4px 0;
+  scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > .card { scroll-snap-align: start; }
+.carousel:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; border-radius: var(--radius); }
+@media (max-width: 1000px) { .carousel { grid-auto-columns: calc((100% - 40px) / 3); } }
+@media (max-width: 760px) { .carousel { grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 520px) { .carousel { grid-auto-columns: 78%; } }
+.car-nav { display: flex; gap: 8px; }
+.car-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--cocoa);
+  font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; }
+.car-btn:hover { background: var(--blush); }
 
 /* qty stepper */
 .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }

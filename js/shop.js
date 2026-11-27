@@ -28,9 +28,10 @@
       `<button class="chip ${c === cat ? "on" : ""}" data-cat="${util.esc(c)}">${util.esc(c)}</button>`).join("");
     const shown = cat === "All" ? desserts : desserts.filter(d => d.category === cat);
     document.getElementById("all").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">No desserts here yet. Check back soon!</div>`;
-    const feat = desserts.filter(d => d.is_featured).slice(0, 4);
+    const feat = desserts.filter(d => d.is_featured);
     document.getElementById("featured-wrap").hidden = feat.length === 0;
     document.getElementById("featured").innerHTML = feat.map(card).join("");
+    carousel.update();
   }
 
   document.addEventListener("click", e => {
@@ -42,6 +43,35 @@
       if (d) { cart.add(d); util.toast(`${d.name} added to your box`); }
     }
   });
+
+  // ---- favourites carousel: slides by itself, pauses while the customer is using it
+  const carousel = (() => {
+    const track = document.getElementById("featured");
+    const nav = document.getElementById("car-nav");
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = null, paused = false;
+    const step = () => { const c = track.querySelector(".card"); return c ? c.getBoundingClientRect().width + 20 : track.clientWidth; };
+    const overflowing = () => track.scrollWidth > track.clientWidth + 4;
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    function go(dir) {
+      if (dir > 0 && atEnd()) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step() });
+    }
+    function restart() {
+      clearInterval(timer); timer = null;
+      if (!reduce && overflowing()) timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 3500);
+    }
+    function update() { nav.hidden = !overflowing(); restart(); }
+    document.getElementById("car-prev").addEventListener("click", () => { go(-1); restart(); });
+    document.getElementById("car-next").addEventListener("click", () => { go(1); restart(); });
+    ["mouseenter", "focusin", "touchstart"].forEach(ev => track.addEventListener(ev, () => { paused = true; }, { passive: true }));
+    ["mouseleave", "focusout"].forEach(ev => track.addEventListener(ev, () => { paused = false; }));
+    track.addEventListener("touchend", () => setTimeout(() => { paused = false; }, 4000), { passive: true });
+    track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+    window.addEventListener("resize", update);
+    return { update };
+  })();
 
   store.listDesserts().then(list => { desserts = list; render(); })
     .catch(err => { document.getElementById("all").innerHTML = `<div class="empty">Could not load desserts. ${util.esc(err.message)}</div>`; });

@@ -36,8 +36,14 @@
 
     <section id="featured-wrap" hidden>
       <div class="wrap">
-        <div class="section-head"><h2>Customer favourites</h2></div>
-        <div class="grid" id="featured"></div>
+        <div class="section-head">
+          <h2>Customer favourites</h2>
+          <div class="car-nav" id="car-nav" hidden>
+            <button class="car-btn" id="car-prev" aria-label="Previous favourites">‹</button>
+            <button class="car-btn" id="car-next" aria-label="Next favourites">›</button>
+          </div>
+        </div>
+        <div class="carousel" id="featured" tabindex="0" aria-label="Customer favourites" aria-roledescription="carousel"></div>
       </div>
     </section>
 
