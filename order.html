@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your box · Sweetnoms</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <div id="checkout" class="order-grid">
+      <div class="panel">
+        <h2>Your box</h2>
+        <div id="lines"></div>
+        <div class="totals">
+          <div><span>Subtotal</span><span id="t-sub">৳0</span></div>
+          <div><span>Delivery <span class="muted" id="t-zone"></span></span><span id="t-fee">৳0</span></div>
+          <div class="grand"><span>Total</span><span id="t-total">৳0</span></div>
+        </div>
+        <p><a href="index.html#menu">← Add more desserts</a></p>
+      </div>
+
+      <form class="panel" id="form" novalidate>
+        <h2>Delivery details</h2>
+        <p class="muted" style="margin-top:-4px">No account needed. We'll call this number to confirm your order.</p>
+        <div id="form-error" class="form-error" hidden></div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="17" required>
+          <div class="hint">Bangladeshi mobile, e.g. 01712345678</div>
+        </div>
+        <div class="field">
+          <label for="address">Full address</label>
+          <textarea id="address" name="address" autocomplete="street-address" maxlength="300" placeholder="House / flat, road, block, landmark" required></textarea>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="area">Area / Thana</label>
+            <input id="area" name="area" maxlength="80" placeholder="e.g. Dhanmondi" required>
+          </div>
+          <div class="field">
+            <label for="district">District</label>
+            <select id="district" name="district" required></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="delivery_date">Preferred delivery date <span class="muted">(optional)</span></label>
+            <input id="delivery_date" name="delivery_date" type="date">
+          </div>
+          <div class="field">
+            <label for="note">Note <span class="muted">(optional)</span></label>
+            <input id="note" name="note" maxlength="500" placeholder="Cake message, time, etc.">
+          </div>
+        </div>
+        <div class="cod">💵 <span>Cash on delivery. Pay when your desserts arrive.</span></div>
+        <button class="btn" style="width:100%" id="submit" type="submit">Place order</button>
+      </form>
+    </div>
+
+    <div id="done" class="panel success" hidden style="margin:32px auto 56px;max-width:560px"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
