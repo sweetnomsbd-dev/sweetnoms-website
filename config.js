@@ -3,8 +3,8 @@ window.SWEETNOMS_CONFIG = {
   // From Supabase > Project Settings > API. Leave empty to run in demo mode
   // (data is kept in this browser only, handy for trying the site out).
   // The anon key is meant to be public; the database rules in schema.sql protect your data.
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://yduibthobjcseppobebq.supabase.co",
+  supabaseAnonKey: "sb_publishable_SmIfEmQbxdhJ_yYioWWLIQ_tnWDxBJC",
 
   shop: {
     name: "Sweetnoms",
