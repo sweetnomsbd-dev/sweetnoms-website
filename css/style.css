@@ -74,6 +74,10 @@ textarea { resize: vertical; min-height: 80px; }
   display: grid; place-items: center; font-size: clamp(90px, 18vw, 180px); box-shadow: var(--shadow); }
 .hero-art span { position: absolute; font-size: .32em; }
 .hero-art .a { top: 6%; right: 12%; } .hero-art .b { bottom: 10%; left: 6%; } .hero-art .c { bottom: 4%; right: 18%; }
+.hero-art.has-3d { font-size: 0; overflow: hidden; }
+.hero-art.has-3d > span { display: none; }
+.hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.hero-3d:active { cursor: grabbing; }
 .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .pill { font-size: 13px; background: #fff; border: 1px solid var(--line); padding: .35em .8em; border-radius: 999px; color: var(--cocoa-2); }
 @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { width: min(260px, 70vw); margin: 0 auto; order: -1; } .hero { padding-top: 28px; } }
