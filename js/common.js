@@ -37,7 +37,7 @@
     <header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="index.html" aria-label="${util.esc(s.name)} home">
-          <span class="brand-mark">sn</span><span>${util.esc(s.name)}</span>
+          <span class="brand-mark">sn</span><span>SweetNoms<span class="brand-dot">.</span>bd</span>
         </a>
         <nav>
           <a href="index.html#menu" class="${active === "menu" ? "on" : ""}">Desserts</a>

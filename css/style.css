@@ -57,6 +57,7 @@ textarea { resize: vertical; min-height: 80px; }
 .site-header { background: rgba(255, 248, 241, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.3rem var(--font-head); color: var(--cocoa); text-decoration: none; }
+.brand-dot { color: var(--berry); }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--berry); color: #fff; font: 700 15px var(--font-head); }
 .nav nav { display: flex; gap: 4px; align-items: center; }
 .nav nav a { white-space: nowrap; color: var(--cocoa-2); text-decoration: none; font-weight: 500; padding: .45em .8em; border-radius: 999px; font-size: 15px; }
