@@ -53,12 +53,13 @@ textarea { resize: vertical; min-height: 80px; }
 
 /* header */
 .demo-bar { background: var(--cocoa); color: #fbe9df; font-size: 13px; text-align: center; padding: 6px 16px; }
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 248, 241, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+#site-header { position: sticky; top: 0; z-index: 20; }
+.site-header { background: rgba(255, 248, 241, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.3rem var(--font-head); color: var(--cocoa); text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--berry); color: #fff; font: 700 15px var(--font-head); }
 .nav nav { display: flex; gap: 4px; align-items: center; }
-.nav nav a { color: var(--cocoa-2); text-decoration: none; font-weight: 500; padding: .45em .8em; border-radius: 999px; font-size: 15px; }
+.nav nav a { white-space: nowrap; color: var(--cocoa-2); text-decoration: none; font-weight: 500; padding: .45em .8em; border-radius: 999px; font-size: 15px; }
 .nav nav a:hover, .nav nav a.on { background: var(--blush); color: var(--cocoa); }
 .badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--berry); color: #fff; font-size: 12px; font-weight: 700; margin-left: 4px; }
 @media (max-width: 520px) { .nav nav a[href$="#instagram"] { display: none; } .brand span:last-child { font-size: 1.1rem; } }
@@ -117,6 +118,14 @@ section { padding: 40px 0; }
 .qty button { border: 0; background: none; width: 34px; height: 34px; font-size: 18px; cursor: pointer; color: var(--cocoa); }
 .qty button:hover { background: var(--blush); }
 .qty span { min-width: 26px; text-align: center; font-weight: 600; }
+
+/* add-to-box animation */
+.btn.added { background: var(--pistachio); }
+.sprinkle { position: fixed; width: 7px; height: 12px; border-radius: 4px; pointer-events: none; z-index: 200; }
+.fly-dessert { position: fixed; width: 64px; height: 64px; display: grid; place-items: center; font-size: 46px; line-height: 1;
+  pointer-events: none; z-index: 200; filter: drop-shadow(0 8px 14px rgba(59,36,24,.25)); will-change: transform; }
+.fly-dessert img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+.nav-cart, .cart-fab { display: inline-flex; }
 
 /* floating cart */
 .cart-fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; box-shadow: 0 12px 30px rgba(217, 70, 106, .35); }

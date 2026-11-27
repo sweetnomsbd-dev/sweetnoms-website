@@ -86,6 +86,70 @@
       : `<div class="dv dv-emoji ${cls}" aria-hidden="true">${util.esc(d.emoji || "🍰")}</div>`;
   }
 
+  // ---- "Add to box" celebration: button pop, sprinkles, dessert flies into the box
+  const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPRINKLES = ["#d9466a", "#f7b733", "#8fb56b", "#5bc0eb", "#f28fb1", "#7b4b94"];
+
+  function celebrateAdd(btn, d) {
+    if (!btn || !btn.animate) return;
+    // 1. the button squishes and says "Added"
+    btn.animate([{ transform: "scale(1)" }, { transform: "scale(.85)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
+      { duration: 420, easing: "cubic-bezier(.3,1.6,.5,1)" });
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = "Added ✓"; btn.classList.add("added");
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove("added"); }, 1300);
+    if (reduceMotion()) return;
+
+    const b = btn.getBoundingClientRect();
+    const bx = b.left + b.width / 2, by = b.top + b.height / 2;
+
+    // 2. sprinkles burst from the button
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "sprinkle";
+      s.style.background = SPRINKLES[i % SPRINKLES.length];
+      s.style.left = bx + "px"; s.style.top = by + "px";
+      document.body.appendChild(s);
+      const a = (Math.PI * 2 * i) / 14 + Math.random() * .4, dist = 40 + Math.random() * 40, rot = Math.random() * 360;
+      s.animate([
+        { transform: `translate(-50%,-50%) rotate(${rot}deg)`, opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(a) * dist}px), calc(-50% + ${Math.sin(a) * dist + 30}px)) rotate(${rot + 220}deg)`, opacity: 0 }
+      ], { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => s.remove();
+    }
+
+    // 3. the dessert flies in an arc to the box (floating button on phones, header link on PC)
+    const card = btn.closest(".card");
+    const src = (card && card.querySelector(".dv")) || btn;
+    const r = src.getBoundingClientRect();
+    const fab = document.querySelector(".cart-fab");
+    const target = fab && !fab.hidden && fab.getClientRects().length ? fab : document.querySelector(".nav-cart");
+    if (!target) return;
+    const t = target.getBoundingClientRect();
+    const fly = document.createElement("div");
+    fly.className = "fly-dessert";
+    fly.innerHTML = d.image_url ? `<img src="${util.esc(d.image_url)}" alt="">` : util.esc(d.emoji || "🍰");
+    const size = 64;
+    const sx = r.left + r.width / 2 - size / 2, sy = r.top + r.height / 2 - size / 2;
+    const ex = t.left + t.width / 2 - size / 2, ey = t.top + t.height / 2 - size / 2;
+    fly.style.left = sx + "px"; fly.style.top = sy + "px";
+    document.body.appendChild(fly);
+    const cx = (sx + ex) / 2, cy = Math.max(40, Math.min(sy, ey) - 120);   // arc control point, kept on screen
+    const frames = [];
+    for (let i = 0; i <= 12; i++) {
+      const k = i / 12, x = (1 - k) ** 2 * sx + 2 * (1 - k) * k * cx + k * k * ex, y = (1 - k) ** 2 * sy + 2 * (1 - k) * k * cy + k * k * ey;
+      const sc = k < .2 ? 1 + k * 1.5 : 1.3 - (k - .2) * 1.2;
+      frames.push({ transform: `translate(${x - sx}px, ${y - sy}px) scale(${sc}) rotate(${k * 360}deg)`, opacity: k > .92 ? .2 : 1 });
+    }
+    fly.animate(frames, { duration: 850, easing: "cubic-bezier(.45,.05,.55,.95)" }).onfinish = () => {
+      fly.remove();
+      // 4. the box wiggles and the counter pops
+      target.animate([{ transform: "scale(1) rotate(0)" }, { transform: "scale(1.18) rotate(-6deg)" }, { transform: "scale(.95) rotate(5deg)" }, { transform: "scale(1.05) rotate(-2deg)" }, { transform: "scale(1) rotate(0)" }],
+        { duration: 550, easing: "ease-out" });
+      document.querySelectorAll("[data-cart-count]").forEach(el => el.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(1.6)" }, { transform: "scale(1)" }], { duration: 400, easing: "cubic-bezier(.3,1.6,.5,1)" }));
+    };
+  }
+
   window.SN.cart = cart;
-  window.SN.ui = { mountChrome, dessertVisual };
+  window.SN.ui = { mountChrome, dessertVisual, celebrateAdd };
 })();

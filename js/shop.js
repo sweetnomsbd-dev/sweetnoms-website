@@ -40,7 +40,7 @@
     const a = e.target.closest("[data-add]");
     if (a) {
       const d = desserts.find(x => String(x.id) === a.dataset.add);
-      if (d) { cart.add(d); util.toast(`${d.name} added to your box`); }
+      if (d) { cart.add(d); ui.celebrateAdd(a, d); }
     }
   });
 
