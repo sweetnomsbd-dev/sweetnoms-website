@@ -30,6 +30,12 @@
     }
   };
 
+  // "SweetNoms.bd" -> SweetNoms with a pink ".bd"
+  function brandName(n) {
+    const i = String(n).lastIndexOf(".");
+    return i > 0 ? `${util.esc(n.slice(0, i))}<span class="tld">${util.esc(n.slice(i))}</span>` : util.esc(n);
+  }
+
   function header(active) {
     const s = cfg.shop;
     return `
@@ -37,7 +43,7 @@
     <header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="index.html" aria-label="${util.esc(s.name)} home">
-          <span class="brand-mark">sn</span><span>${util.esc(s.name)}</span>
+          <img class="brand-mark" src="assets/logo.png" alt=""><span class="brand-name">${brandName(s.name)}</span>
         </a>
         <nav>
           <a href="index.html#menu" class="${active === "menu" ? "on" : ""}">Desserts</a>
@@ -63,7 +69,7 @@
     <footer class="site-footer">
       <div class="wrap foot">
         <div>
-          <div class="brand"><span class="brand-mark">sn</span><span>${util.esc(s.name)}</span></div>
+          <div class="brand"><img class="brand-mark" src="assets/logo.png" alt=""><span class="brand-name">${brandName(s.name)}</span></div>
           <p class="muted">${util.esc(s.tagline)}</p>
         </div>
         <div>

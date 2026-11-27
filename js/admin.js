@@ -115,7 +115,7 @@
     } catch {}
     try {
       if ("Notification" in window && Notification.permission === "granted" && o)
-        new Notification("New Sweetnoms order " + o.code, { body: `${o.customer_name} · ${util.taka(o.total)}` });
+        new Notification("New SweetNoms order " + o.code, { body: `${o.customer_name} · ${util.taka(o.total)}` });
     } catch {}
   }
 

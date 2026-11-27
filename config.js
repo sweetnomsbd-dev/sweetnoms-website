@@ -7,7 +7,7 @@ window.SWEETNOMS_CONFIG = {
   supabaseAnonKey: "sb_publishable_SmIfEmQbxdhJ_yYioWWLIQ_tnWDxBJC",
 
   shop: {
-    name: "Sweetnoms",
+    name: "SweetNoms.bd",
     tagline: "Homemade desserts, delivered across Bangladesh",
     phone: "01XXXXXXXXX",            // shown on the site for customers to call
     whatsapp: "8801XXXXXXXXX",       // country code + number, no plus sign, or "" to hide
