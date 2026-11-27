@@ -128,7 +128,7 @@ section { padding: 40px 0; }
 .nav-cart, .cart-fab { display: inline-flex; }
 
 /* floating cart */
-.cart-fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; box-shadow: 0 12px 30px rgba(217, 70, 106, .35); }
+.cart-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 12px 30px rgba(217, 70, 106, .35); }
 
 /* steps */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

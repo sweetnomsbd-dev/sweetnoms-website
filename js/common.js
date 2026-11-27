@@ -121,19 +121,21 @@
     const card = btn.closest(".card");
     const src = (card && card.querySelector(".dv")) || btn;
     const r = src.getBoundingClientRect();
-    const fab = document.querySelector(".cart-fab");
-    const target = fab && !fab.hidden && fab.getClientRects().length ? fab : document.querySelector(".nav-cart");
+    // aim for "Your box" in the header (always on screen); the floating button is a fallback
+    const nav = document.querySelector(".nav-cart"), fab = document.querySelector(".cart-fab");
+    const onScreen = el => { if (!el || !el.getClientRects().length) return false; const q = el.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight; };
+    const target = onScreen(nav) ? nav : (fab && !fab.hidden && onScreen(fab) ? fab : null);
     if (!target) return;
     const t = target.getBoundingClientRect();
     const fly = document.createElement("div");
     fly.className = "fly-dessert";
     fly.innerHTML = d.image_url ? `<img src="${util.esc(d.image_url)}" alt="">` : util.esc(d.emoji || "🍰");
     const size = 64;
-    const sx = r.left + r.width / 2 - size / 2, sy = r.top + r.height / 2 - size / 2;
+    const sx = r.left + r.width / 2 - size / 2, sy = Math.max(0, r.top + r.height / 2 - size / 2);
     const ex = t.left + t.width / 2 - size / 2, ey = t.top + t.height / 2 - size / 2;
     fly.style.left = sx + "px"; fly.style.top = sy + "px";
     document.body.appendChild(fly);
-    const cx = (sx + ex) / 2, cy = Math.max(40, Math.min(sy, ey) - 120);   // arc control point, kept on screen
+    const cx = (sx + ex) / 2, cy = Math.max(10, Math.min(sy, ey) - 80);   // arc control point, kept on screen
     const frames = [];
     for (let i = 0; i <= 12; i++) {
       const k = i / 12, x = (1 - k) ** 2 * sx + 2 * (1 - k) * k * cx + k * k * ex, y = (1 - k) ** 2 * sy + 2 * (1 - k) * k * cy + k * k * ey;
